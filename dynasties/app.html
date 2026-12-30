@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>从大食到奥斯曼与伊朗 · 政权演变关系图</title>
+<link rel="icon" id="icon" type="image/svg+xml">
+<style>
+:root{color-scheme:only light;--pine:#113e3c;--m:#476460;--paper:#fffcf5;--gold:#c8a765}
+*{box-sizing:border-box}
+body{margin:0;background:#e6ebe7;color:#173c39;font:14px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif}
+button,select,a{font:inherit;color:inherit} button,select{cursor:pointer;border:1px solid #cbd8d2;background:#fffefa;border-radius:7px;padding:6px 11px}
+button:hover,select:hover{background:#e6f1eb}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #df9e42;outline-offset:-2px}
+#bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f9fbf7;border-bottom:1px solid #b8cbc2;padding:10px 2%;box-shadow:0 2px 15px #0a272611}
+.brand{display:flex;gap:10px;align-items:center;font:700 18px SimSun,serif;letter-spacing:1px;margin-right:8px}
+#logo{width:34px;height:34px}.brand span{white-space:nowrap}
+#jump{max-width:205px} #find{max-width:205px}.sp{flex:1}
+#mag{font-size:13px;font-variant-numeric:tabular-nums;min-width:46px;text-align:center}
+#down,#up{font-size:20px;line-height:21px;width:35px;padding:6px 0}
+#save{background:var(--pine);color:#fff;border-color:var(--pine)}
+#save:hover{background:#255953}
+#hint{font-size:13px;color:var(--m);margin-left:6px}
+#view{overflow:auto;height:calc(100dvh - var(--bar,58px));padding:0 12px 24px;scrollbar-color:#a2bbb1 #e6ebe7;overscroll-behavior:contain}
+#page{margin:auto;background:var(--paper);box-shadow:0 4px 16px #102e2b16;position:relative}
+#art{display:block;width:100%;height:auto}
+#head{position:sticky;top:0;margin:auto;height:0;z-index:1;pointer-events:none}
+#head svg{display:block;box-shadow:0 3px 6px #0d36361c}
+#head[hidden]{display:none}
+#detail{position:fixed;top:calc(var(--bar) + 10px);right:20px;width:min(354px,calc(100% - 40px));max-height:calc(100dvh - var(--bar) - 36px);overflow:auto;border-radius:13px;background:#fffef9;padding:22px;box-shadow:0 8px 45px #00292336;border:1px solid #bacfc4;z-index:2}
+#close{position:sticky;top:0;float:right;line-height:23px;font-size:21px;padding:4px 10px}
+#detail h2{font-family:SimSun,serif;font-size:24px;margin:9px 0 3px}
+#detail h3{font-size:14px;border-top:1px solid #dce1da;padding-top:12px}
+#detail p{line-height:1.85;margin:10px 0 15px}#detail small{color:#55726d;font-size:13px}
+#detail .conn{display:flex;align-items:center;text-align:left;width:100%;margin:6px 0;gap:8px;padding:9px 7px;line-height:1.55;background:#f6f8f5;border:0}
+#detail .conn:hover{background:#ebefe9}.conn b{font-size:12px;white-space:nowrap}
+#detail a{display:block;color:#09635d;margin:10px 0;text-underline-offset:4px}
+#art .node{cursor:pointer}#art .node:hover .outline,#art .node:focus-visible .outline,#art .node.active .outline{stroke:#b37b29;stroke-width:4}
+#art .edge.live path.route{stroke-width:5}
+#art g.quiet{opacity:.24}
+#art .node.quiet:hover{opacity:1}
+#art .node:focus{outline:none}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--pine);color:white;padding:9px 18px;border-radius:8px;z-index:5}
+@media(max-width:1260px){#hint{display:none}.brand span{display:none}}
+@media(max-width:890px){#bar{padding:7px;gap:5px;font-size:13px}#find,#jump{max-width:156px}#view{padding:0 3px 12px}#detail{top:auto;bottom:8px;max-height:39dvh;left:8px;width:calc(100% - 16px);padding:15px}.sp{display:none}button,select{padding:6px 8px}#mag{min-width:36px}}
+@media(max-width:600px){#logo{width:28px;height:28px}.brand{margin:0}#find,#jump{width:calc(50% - 22px);max-width:none}#bar{justify-content:space-between}#refs{font-size:12px}button{padding:6px}#down,#up{width:29px}}
+@media(forced-colors:active){#art .outline{stroke:CanvasText!important}#art .route{stroke:CanvasText!important}#art .node.active .outline{stroke:Highlight!important}}
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="图谱工具">
+<div class="brand"><img id="logo" alt=""><span>政权演变图</span></div>
+<select id="jump" aria-label="按时期跳转"><option value="0">全图起点 · 622</option><option value="770">750　阿拔斯革命</option><option value="1000">929　三家称哈里发</option><option value="1350">1055　塞尔柱入主</option><option value="1720">1171　萨拉丁掌权</option><option value="1940">1258　巴格达陷落</option><option value="2140">约 1300　奥斯曼兴起</option><option value="2660">1501　萨菲与奥斯曼</option><option value="3060">1736　近现代转型</option></select>
+<select id="find" aria-label="定位政权"><option value="">定位政权或事件</option></select>
+<span id="hint">点选政权，追踪前后关系</span><div class="sp"></div>
+<button id="down" aria-label="缩小">−</button><span id="mag"></span><button id="up" aria-label="放大">+</button>
+<button id="fit">适宽</button><button id="refs">史料</button><button id="vec">存为 SVG</button><button id="save">导出长图</button>
+</nav>
+<main id="view"><div id="head" hidden></div><div id="page"></div></main>
+<aside id="detail" hidden aria-label="政权与关系详情"><button id="close" aria-label="关闭详情">×</button><div id="info" aria-live="polite"></div></aside><div id="toast" hidden role="status"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const emblem='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#123e3b"/><path d="M32 5 40 13 51 13 51 24 59 32 51 40 51 51 40 51 32 59 24 51 13 51 13 40 5 32 13 24 13 13 24 13Z" stroke="#ebca86" fill="none" stroke-width="3"/><path d="M32 16V31L21 43M32 31 43 43" stroke="#fff5da" stroke-width="3" fill="none"/><g fill="#fff5da"><circle cx="32" cy="20" r="4"/><circle cx="21" cy="43" r="4"/><circle cx="43" cy="43" r="4"/></g></svg>';
+$('logo').src=$('icon').href='data:image/svg+xml,'+encodeURIComponent(emblem);
+const W=1840,H=3880,X=i=>240+288*i;
+const columns=['安达卢斯与北非','埃及与叙利亚','哈里发名位','两河与伊朗西部','伊朗东部与中亚','安纳托利亚'];
+const subs=['科尔多瓦 · 格拉纳达','开罗 · 大马士革','主要传承与竞争者','巴格达 · 大不里士','呼罗珊 · 河中 · 南亚支线','科尼亚 · 伊斯坦布尔'];
+const colors={
+e:['#846022','#fff2d5','#dcc59c','早期伊斯兰'],
+s:['#10625b','#e0f2ec','#97c5ba','逊尼派'],
+i:['#874067','#fae8f1','#dcaec6','什叶派'],
+v:['#5b5086','#eeeafa','#c0b8d9','多元或有变'],
+o:['#495f72','#e9eef3','#b4c3cf','其他传统'],
+n:['#586661','#f5f4ed','#c5c9c0','历史事件']
+};
+const rel={a:['#16645d','','延续 / 继承'],b:['#aa422b','','征服 / 夺权'],c:['#315f9a','10 5','分立 / 分支'],d:['#84601b','2 6','尊奉 / 控制'],f:['#686278','12 5 2 5','互动 / 背景']};
+const N={},E=[];
+function n(id,col,y,name,date,k,sect,desc){N[id]={id,col,x:X(col),y,name,date,k,sect:sect||colors[k][3],desc}}
+n('prop',2,355,'穆罕默德时期','622—632 · 麦地那','e','早期穆斯林共同体','622 年迁徙至麦地那。穆罕默德是先知和共同体领袖，哈里发这一继任者头衔在他去世后出现。')
+n('sas',3,355,'萨珊波斯','224—651 · 泰西封','o','王室以祆教为主','末代君主伊嗣俟三世于 651 年去世。王朝覆灭后，波斯语言、文化及行政传统延续下来，伊朗居民的伊斯兰化经历了很长时间。')
+n('byz',5,355,'拜占庭帝国','延续罗马帝国至 1453','o','基督教 · 东部教会','当时自称罗马人。先后失去叙利亚、埃及及小亚细亚大片土地。1204 年君士坦丁堡被十字军攻陷，1261 年收复，1453 年再度陷落。')
+n('vis',0,530,'西哥特王国','至 711 年前后 · 伊比利亚','o','基督教 · 后期天主教','711 年倭马亚军队渡过直布罗陀海峡，击败西哥特主力。伊比利亚的征服持续多年，北部仍有基督教政权。')
+n('eg',1,530,'拜占庭失去埃及','约 639—642 · 福斯塔特','e','早期哈里发辖区','拜占庭失去埃及。阿拉伯军队建立福斯塔特，成为早期穆斯林在埃及的统治中心。当地人口长期以基督徒为主。')
+n('rash',2,530,'四大哈里发','632—661 · 麦地那等','e','逊尼传统称「正统」','阿布·伯克尔、欧麦尔、奥斯曼、阿里依次执政。逊尼派承认四人，什叶派视阿里为第一位合法伊玛目。两派的教义体系随后逐渐形成。')
+n('iran',3,530,'伊朗诸省','7 世纪中叶起','e','早期哈里发辖区','穆斯林军队攻下萨珊首都泰西封，继而推进到伊朗高原。各地纳入统治的时间不同。')
+n('ali',4,530,'阿里与先知家族','656—661 · 后驻库法','e','什叶派尊为首位伊玛目','阿里是穆罕默德的堂弟兼女婿，也是实际执政的第四位哈里发。此处单列的是家族与教派线索，并非另建一国。')
+n('andal',0,704,'安达卢斯行省','711 年起 · 伊比利亚','e','倭马亚辖区','安达卢斯指伊比利亚半岛上受穆斯林统治的地区，边界随时代不断变化。')
+n('um',2,704,'倭马亚 · 白衣大食','661—750 · 大马士革','e','早期王朝 · 逊尼传统','穆阿维叶建立王朝，权力逐渐在家族内世袭。750 年阿拔斯革命推翻其在东方的统治，王族成员逃到伊比利亚。')
+n('kar',4,704,'卡尔巴拉事件','680 · 今伊拉克','n','什叶派历史记忆','阿里与法蒂玛之子侯赛因拒绝承认耶齐德一世，在卡尔巴拉遇害。此事深刻影响了什叶派的集体记忆。')
+n('emir',0,885,'后倭马亚 · 埃米尔国','756—929 · 科尔多瓦','s','逊尼传统 · 独立执政','倭马亚王族阿卜杜勒·拉赫曼一世在西班牙建立独立政权。王朝在当地延续，起初使用埃米尔头衔。')
+n('abb',2,885,'阿拔斯 · 黑衣大食','750—1258 · 巴格达系','s','逐渐成为逊尼派中心','阿拔斯家族出自穆罕默德叔父阿拔斯一系。762 年开始营建巴格达，后来也曾以萨迈拉为都。下方同栏的阿拔斯节点表示其权力变化。')
+n('tah',4,885,'塔希尔王朝','821—873 · 呼罗珊','s','','阿拔斯总督家族形成世袭统治，仍承认哈里发名义上的权威。873 年萨法尔军夺取尼沙普尔。')
+n('tul',1,953,'图伦王朝','868—905 · 埃及','s','','出身阿拔斯军事体系的伊本·图伦在埃及建立自治政权。905 年阿拔斯恢复直接统治，至 935 年出现新的地方王朝。')
+n('cord',0,1060,'科尔多瓦哈里发国','929—1031 · 后倭马亚','s','逊尼派 · 自称哈里发','阿卜杜勒·拉赫曼三世于 929 年称哈里发，与巴格达、北非的两家哈里发竞争。1031 年哈里发国解体。')
+n('saff',4,1050,'萨法尔王朝','861—1003 · 锡斯坦','s','逊尼派为主','873 年夺取塔希尔家族控制的呼罗珊。900 年败于萨曼王朝，丢失呼罗珊后仍在锡斯坦延续。与 16 世纪的萨菲王朝不同。')
+n('ikh',1,1125,'伊赫什德王朝','935—969 · 埃及','s','逊尼派 · 奉阿拔斯','由阿拔斯任命的总督建立世袭统治。969 年法蒂玛军队征服埃及。')
+n('buy',3,1220,'布韦希王朝','约 934—1062 · 伊朗、伊拉克','i','什叶派 · 保留逊尼哈里发','出自伊朗北部代莱木。945 年进入巴格达，控制当地军政，同时保留阿拔斯哈里发。1055 年失去巴格达后，部分支系仍存在。')
+n('ab1',2,1220,'阿拔斯 · 受制布韦希','945—1055 · 巴格达','s','逊尼派 · 哈里发留位','统治家族没有更替。布韦希王公控制巴格达，即使信奉什叶派，也并未改奉法蒂玛哈里发。')
+n('sam',4,1220,'萨曼王朝','819—999 · 布哈拉','s','','早于萨法尔崛起，900 年夺得呼罗珊。999 年喀喇汗夺取布哈拉，伽色尼统治者占据其南方领地。')
+n('fat',1,1310,'法蒂玛 · 绿衣大食','909—1171 · 北非至开罗','i','什叶派 · 伊斯玛仪派','909 年在今突尼斯一带立国，自称是法蒂玛与阿里的后裔。969 年征服埃及，973 年迁都开罗。君主兼称哈里发与伊玛目，与阿拔斯竞争。')
+n('taif',0,1390,'泰法诸国','1031 年后 · 多次分裂','v','穆斯林地方政权各异','科尔多瓦哈里发国瓦解，各城市成为独立政治中心。后来穆拉比特、穆瓦希德衰落时，也出现过新的泰法诸国。')
+n('ghaz',4,1390,'伽色尼王朝','977—1186 · 伽色尼','s','','由萨曼军事体系出身的突厥将领奠基。1040 年在丹丹坎败给塞尔柱，失去呼罗珊，在阿富汗和印度西北仍延续。')
+n('ab2',2,1485,'阿拔斯 · 塞尔柱时期','1055—1157 · 巴格达','s','逊尼派 · 授予苏丹名分','哈里发确认图格里勒的苏丹地位。双方时而合作，时而冲突。1157 年以后，塞尔柱对巴格达的控制基本结束。')
+n('sel',3,1485,'大塞尔柱帝国','约 1040—1157 · 伊朗等','s','逊尼派 · 突厥王族','乌古斯突厥出身，1040 年夺得呼罗珊，1055 年控制巴格达。1092 年后不同支系争权，1157 年桑贾尔去世。伊拉克塞尔柱与罗姆支系另列。')
+n('man',5,1445,'曼齐刻尔特战役','1071 · 东安纳托利亚','n','塞尔柱击败拜占庭','苏丹阿尔普·阿尔斯兰俘获拜占庭皇帝。战后突厥人加速进入小亚细亚，拜占庭仍延续数百年。')
+n('mor',0,1565,'穆拉比特王朝','约 1090 起 · 伊比利亚','s','逊尼派 · 马立克学派','又称阿尔摩拉维德王朝，起源于撒哈拉西部。1090 年起吞并安达卢斯多处泰法政权。1147 年穆瓦希德攻下其北非首都马拉喀什。')
+n('zan',1,1620,'赞吉王朝','1127 年起 · 摩苏尔、阿勒颇','s','逊尼派 · 塞尔柱将领起家','赞吉作为塞尔柱的阿塔贝格起家。其子努尔丁派谢尔库赫与萨拉丁进入埃及。赞吉家族其他支系在萨拉丁起家后继续存在。')
+n('iraqs',3,1685,'伊拉克塞尔柱','约 1118—1194 · 伊朗西部等','s','逊尼派 · 塞尔柱支系','政治中心多在伊朗西部。失去对巴格达的控制后仍继续存在，末代苏丹图格里勒三世于 1194 年败亡。')
+n('rum',5,1640,'罗姆苏丹国','11 世纪后期—约 1308','s','逊尼派 · 塞尔柱支系','罗姆意为罗马，指东罗马帝国原有领土。塞尔柱家族的一支在安纳托利亚立国，后以科尼亚为都。与大塞尔柱长期并存。')
+n('kh',4,1760,'花剌子模帝国','约 1097—1231 · 中亚、伊朗','s','逊尼派 · 原为塞尔柱属臣','阿努什的斤家族原在塞尔柱体系内任职。1194 年击败伊拉克塞尔柱，随后扩张到伊朗大部。1219 年起遭蒙古大军进攻，末代统治者于 1231 年死亡。')
+n('alm',0,1750,'穆瓦希德王朝','12—13 世纪 · 两岸','v','独特教义 · 另称哈里发','由伊本·图马尔特领导的宗教改革运动发展而来，创立独特的马赫迪与哈里发权威。统治马格里布和安达卢斯大片地区，1269 年失去马拉喀什。')
+n('ab3',2,1840,'阿拔斯 · 收回实权','1157—1258 · 伊拉克部分','s','逊尼派 · 地方实权恢复','12 世纪中期逐渐摆脱塞尔柱控制，恢复对巴格达及周边的直接统治，疆域远小于阿拔斯前期。')
+n('ayy',1,1840,'萨拉丁 · 阿尤布王朝','1171—1250 · 埃及主支','s','逊尼派 · 库尔德家族','萨拉丁于 1169 年任法蒂玛宰相，1171 年结束其哈里发政权，恢复以阿拔斯哈里发名义举行聚礼。1187 年收复耶路撒冷。1250 年埃及主支被取代，叙利亚等地仍有支系。')
+
+n('nas',0,1965,'纳斯里德王朝','约 1232—1492 · 格拉纳达','s','逊尼派 · 格拉纳达埃米尔国','穆瓦希德统治衰落后，伊比利亚南部出现新的地方政权。纳斯里德王朝最后定都格拉纳达，与卡斯蒂利亚时战时和。')
+n('mong',4,1960,'蒙古帝国西征','1219 年起 · 中亚、伊朗','v','蒙古传统信仰 · 多元','成吉思汗进攻花剌子模。后续蒙古军击败罗姆苏丹国，旭烈兀率军西征，在伊朗建立伊儿汗国。各支汗国后来分别走向不同的宗教道路。')
+n('kose',5,1960,'罗姆沦为附庸','1243 · 克塞山战役','s','逊尼派 · 受蒙古控制','蒙古将领拜住击败罗姆军。罗姆苏丹国仍存在数十年，但受蒙古及后来的伊儿汗国支配，边境领主逐渐独立。')
+n('mam',1,2050,'马穆鲁克苏丹国','1250—1517 · 开罗','s','逊尼派 · 军事集团执政','由阿尤布军事体系中受训后获释的军人夺取埃及政权。前期以钦察突厥人为主，后期以切尔克斯人为主。1260 年在艾因贾鲁特击败蒙古军。')
+n('fall',2,2050,'巴格达陷落','1258 · 阿拔斯统治中断','n','旭烈兀攻陷巴格达','末代巴格达阿拔斯哈里发被杀。三年后，阿拔斯家族成员在开罗被拥立，伊拉克则由伊儿汗国统治。')
+n('ilk',3,2050,'伊儿汗国','约 1256—1335 · 伊朗、伊拉克','v','后期伊斯兰化 · 有变化','由旭烈兀建立。1295 年合赞汗皈依逊尼派，此后完者都一度转向什叶派。1335 年阿布·赛义德去世后中央政权瓦解。')
+n('cai',2,2240,'阿拔斯 · 开罗支系','1261—1517 · 开罗','s','逊尼派 · 主要保留名位','马穆鲁克苏丹拜巴尔斯在开罗拥立阿拔斯家族成员。哈里发参与授予名分和典礼，有时也介入政治，但通常由苏丹掌握军政。')
+n('bah',1,2240,'海洋系 → 城堡系','1382 · 马穆鲁克内部更替','s','逊尼派 · 苏丹掌军政','巴赫里系与布尔吉系的惯用分界是 1382 年。贝尔库克即位后，切尔克斯军人逐渐成为主要统治集团。')
+n('jal',3,2240,'札剌亦儿王朝','1330 年代起 · 巴格达等','v','伊斯兰 · 亲什叶倾向','伊儿汗国瓦解后，蒙古札剌亦儿部贵族控制伊拉克及伊朗西北部部分地区。1410 年失去巴格达，余部延续至 15 世纪前期。')
+n('cha',4,2190,'察合台汗国','13—14 世纪 · 中亚','v','诸支逐渐伊斯兰化','源自成吉思汗次子察合台的封地。14 世纪中叶东西分裂，西部河中地区的权力渐入地方埃米尔之手。')
+n('bey',5,2180,'安纳托利亚诸侯','13 世纪末起 · 多国并立','v','穆斯林诸侯 · 传统各异','罗姆衰落时，各地突厥贝伊建立独立势力。卡拉曼、格尔米扬、奥斯曼等曾经并立，部分政权后来被奥斯曼吞并。')
+n('tim',4,2400,'帖木儿帝国','1370—1507 · 撒马尔罕等','s','逊尼派 · 突厥蒙古传统','帖木儿在西察合台势力范围内崛起，使用埃米尔头衔，另立成吉思汗后裔为名义上的汗。征服伊朗多地，1402 年在安卡拉击败奥斯曼。')
+n('otto',5,2400,'奥斯曼家族兴起','约 1299 起 · 安纳托利亚西北','s','逊尼派 · 独立的统治家族','奥斯曼一世在拜占庭边境建立势力。塞尔柱与奥斯曼都有乌古斯突厥背景，但属于不同家族。1402 年败于帖木儿，经历内战后重新统一。')
+n('black',3,2420,'黑羊王朝','14 世纪后期—1468','v','土库曼联盟 · 教派有争议','黑羊势力与帖木儿及其后裔反复交战，1410 年夺取巴格达。宗教倾向复杂，不能简单将它和白羊的冲突归为什叶、逊尼之争。')
+n('white',3,2600,'白羊王朝','14 世纪后期—16 世纪初','s','统治者以逊尼派为主','白羊和黑羊一度并存。乌尊·哈桑于 1467 年击败黑羊君主贾汉沙，随后掌握伊朗西部大片领土。1501 年萨菲势力进入大不里士。')
+n('tim2',4,2600,'帖木儿诸支','1405 年后 · 赫拉特等','s','逊尼派 · 家族分治','帖木儿死后，家族诸支分治。1507 年乌兹别克昔班尼势力占领赫拉特。另一支后人巴布尔从喀布尔向印度进军。')
+n('con',5,2600,'奥斯曼征服君士坦丁堡','1453 · 拜占庭终结','s','逊尼派 · 穆罕默德二世','奥斯曼攻陷东罗马首都，拜占庭帝国终结。伊斯坦布尔成为奥斯曼帝国政治中心。')
+n('gran',0,2600,'格拉纳达陷落','1492 · 纳斯里德终结','o','天主教双王征服','格拉纳达向卡斯蒂利亚的伊莎贝拉和阿拉贡的费尔南多投降，伊比利亚半岛最后一个穆斯林王国覆亡。')
+n('saf',3,2800,'萨菲王朝 · 萨法维','1501—1736 · 伊朗','i','什叶派 · 十二伊玛目派','伊斯玛仪一世以奇兹尔巴什等为军事支柱，在大不里士称沙阿，确立十二伊玛目派的国教地位。伊朗人口的教派转变是长期过程。1722 年首都失陷，1736 年王朝正式结束。')
+n('mug',4,2800,'莫卧儿帝国','1526—1858 · 南亚支线','s','皇室以逊尼派为主','帖木儿后裔巴布尔在印度北部建立王朝。1540—1555 年一度失去印度北方的统治。其臣民信仰多元，各代政策差异显著。')
+n('selim',5,2800,'奥斯曼 · 塞利姆一世','1512—1520 · 在位','s','逊尼派 · 向叙利亚与埃及扩张','1514 年在查尔迪兰击败萨菲军，1516—1517 年征服马穆鲁克统治下的叙利亚与埃及，继而取得对汉志两圣城的宗主地位。')
+n('oeg',1,2800,'埃及成为奥斯曼行省','1517 · 开罗易主','s','逊尼派 · 奥斯曼苏丹','奥斯曼军击败马穆鲁克苏丹国。许多马穆鲁克军事家族并未消失，后来又在埃及地方政治中扮演重要角色。')
+n('cend',2,2800,'开罗哈里发系终结','1517 · 奥斯曼征服埃及','n','正式禅让说缺乏实证','末代开罗阿拔斯哈里发被带往伊斯坦布尔。流传很广的正式禅让典礼缺乏同时代可靠记录。')
+n('ocal',2,2995,'奥斯曼的哈里发主张','尤其在 18—19 世纪强化','s','逊尼派 · 苏丹兼称哈里发','奥斯曼统治者在 1517 年前就已使用过哈里发称号，控制两圣城增强了声望。其政治意义在近代进一步突出，承认范围因地区与时代而异。')
+n('bag',3,2995,'巴格达反复易手','1508—1638 · 伊拉克','v','萨菲与奥斯曼争夺','1508 年萨菲夺城，1534 年奥斯曼占领，1623 年萨菲再度夺回，1638 年奥斯曼收复。1639 年双方缔约，伊拉克大部归入奥斯曼。')
+n('great',5,2995,'奥斯曼帝国','约 1299—1922 · 苏丹制','s','逊尼派 · 多宗教帝国','16 世纪控制安纳托利亚、巴尔干、叙利亚、埃及与伊拉克等地。阿拉伯半岛内陆与摩洛哥等地并未全部纳入其直接统治。')
+n('afs',3,3190,'阿夫沙尔王朝','1736—1796 · 后期仅据东部','v','什叶背景 · 宗教政策调整','纳迪尔沙于 1736 年称王，曾推动什叶派与逊尼派和解。1747 年他去世后帝国迅速瓦解，后裔主要据有呼罗珊。')
+n('zand',4,3190,'赞德王朝','1751—1794 · 设拉子','i','什叶派 · 十二伊玛目派','卡里姆汗在纳迪尔沙死后的权力斗争中崛起，控制伊朗中西部和南部。同期阿夫沙尔后裔仍在呼罗珊。')
+n('qaj',3,3370,'卡扎尔王朝','18 世纪末—1925 · 德黑兰','i','什叶派 · 十二伊玛目派','卡扎尔家族先后击败赞德势力与呼罗珊的阿夫沙尔残余，阿迦·穆罕默德汗于 1796 年加冕。1906 年伊朗发生立宪变革。')
+n('egy2',1,3270,'穆罕默德·阿里王朝','1805—1953 · 埃及','s','逊尼派 · 先为奥斯曼属地','穆罕默德·阿里以奥斯曼总督身份在埃及掌权，后取得世袭权。1882 年英国占领埃及，1914 年奥斯曼宗主权终结。1953 年埃及废除君主制。')
+n('end',5,3370,'废除苏丹制','1922 · 奥斯曼君主制终结','n','苏丹与哈里发名位分离','土耳其大国民议会废除苏丹制，末代苏丹穆罕默德六世离开。议会另选奥斯曼家族的阿卜杜勒·迈吉德二世为哈里发。')
+n('last',2,3475,'最后的奥斯曼哈里发','1922—1924 · 伊斯坦布尔','s','逊尼派 · 只保留哈里发名位','阿卜杜勒·迈吉德二世保有哈里发称号，但没有苏丹权力。1924 年土耳其大国民议会废除这一职位。')
+n('tur',5,3550,'土耳其共和国','1923 年成立','n','共和国 · 后确立世俗制','土耳其共和国于 1923 年成立，次年废除哈里发制度。共和国的国家制度与居民个人信仰需要分开理解。')
+n('pah',3,3545,'巴列维王朝','1925—1979 · 伊朗','i','十二伊玛目派 · 世俗化改革','礼萨汗掌权后取代卡扎尔王朝，礼萨沙与穆罕默德·礼萨沙相继在位。1979 年伊朗革命终结君主制。')
+n('abol',2,3650,'废除哈里发制','1924 年 3 月 3 日','n','此后无普遍公认的继任者','土耳其议会废除哈里发职位。后来出现过不同的复兴主张，没有产生得到广大穆斯林共同承认的新哈里发。')
+n('rep',3,3710,'伊朗伊斯兰共和国','1979 年成立','i','国教 · 十二伊玛目派','革命后建立共和国，宪法确立十二伊玛目派的国教地位。最高领袖制度与逊尼派的哈里发制度是不同的政治传统。')
+
+const dx=121,dy=53;
+function link(a,b,t,txt,ports='bt',via=[],cap,more=''){
+ const p=(n,d)=>[n.x+({l:-dx,r:dx}[d]||0),n.y+({t:-dy,b:dy}[d]||0)];
+ let pts=[p(N[a],ports[0]),...via,p(N[b],ports[1])], [x1,y1]=pts[0],[x2,y2]=pts.at(-1);
+ let mid=cap||[(x1+x2)/2,(y1+y2)/2-(y1===y2?15:0)];
+ E.push({a,b,t,txt,pts,mid,more})
+}
+const L=link;
+L('rash','ali','f','第四任哈里发','bl',[[816,602],[1242,602],[1242,530]],[1120,602])
+L('prop','rash','a','632　继任领袖')
+L('sas','iran','b','651　萨珊灭亡')
+L('rash','iran','b','征服','rl')
+L('rash','eg','b','征服','lr')
+
+L('ali','kar','f','侯赛因遇害')
+L('rash','um','b','661　内战后掌权','bt',[],[816,622])
+L('vis','andal','b','711　渡海征服')
+L('um','andal','f','倭马亚西征 · 设省','lr')
+L('um','abb','b','750　阿拔斯革命','bt',[],[816,802])
+L('andal','emir','a','行省转为独立统治')
+L('um','emir','c','王族西逃 · 756 另立','br',[[816,772],[387,772],[387,885]],[530,772])
+L('emir','cord','a','929　埃米尔称哈里发')
+L('abb','tah','c','总督家族逐渐自治','rl')
+L('abb','tul','c','自治','lr',[[680,885],[680,953]],[678,919])
+L('tul','ikh','f','905—935 恢复直辖','bt',[],[528,1032])
+L('ikh','fat','b','969　夺取埃及')
+L('tah','saff','b','873　夺呼罗珊')
+L('saff','sam','b','900　萨曼夺呼罗珊')
+L('abb','ab1','a','945　家族留位','bt',[],[816,1050])
+L('buy','ab1','d','控制','lr')
+L('cord','ab1','f','与阿拔斯争正统','rt',[[379,1060],[733,1060]],[601,1060]);E.at(-1).pts.at(-1)[0]=733
+L('fat','ab1','f','竞争','rl',[[670,1310],[670,1220]],[672,1258], '法蒂玛与阿拔斯分别宣称拥有哈里发名位')
+L('cord','fat','f','对峙','bl',[[320,1180],[368,1180],[368,1310]],[375,1220],'两家争夺马格里布影响力，各自称哈里发');E.at(-1).pts[0][0]=320
+L('cord','taif','c','1031　解体','bt',[],[240,1253])
+L('sam','ghaz','c','旧将自立 · 后分其地','bt',[],[1392,1289])
+L('buy','sel','b','1055　夺巴格达')
+L('ghaz','sel','b','1040　夺呼罗珊','br',[[1392,1485]],[1320,1485])
+L('sel','ab2','d','掌权','lr')
+L('ab1','ab2','a','1055　保护者更替')
+L('byz','man','f','1071　东罗马战败','bt',[[1680,475],[1808,475],[1808,1344],[1680,1344]],[1680,1344])
+L('sel','man','f','塞尔柱出兵','rl',[[1243,1456],[1243,1320],[1540,1320],[1540,1445]],[1463,1320])
+E.at(-1).pts[0][1]=1456
+L('man','rum','f','战后突厥人加速迁入')
+L('sel','rum','c','旁支在小亚细亚立国','bl',[[1104,1556],[1539,1556],[1539,1640]],[1404,1556])
+L('sel','iraqs','c','支系分治','bt',[],[1104,1601])
+L('sel','kh','c','属臣逐步独立','bt',[[1193,1600],[1392,1600]],[1310,1600])
+E.at(-1).pts[0][0]=1193
+L('sel','zan','c','将领自立','bt',[[1104,1556],[528,1556]],[704,1556])
+L('taif','mor','b','吞并多地')
+L('mor','alm','b','1147　攻下马拉喀什')
+L('alm','nas','f','统治瓦解后地方兴起')
+L('ab2','ab3','a','1157　恢复直辖','bt',[],[816,1718])
+L('iraqs','kh','b','1194　灭其西支','bl',[[1104,1760]],[1190,1760])
+L('zan','ayy','f','派将入埃及')
+L('fat','ayy','b','1171　废法蒂玛','bl',[[528,1485],[389,1485],[389,1840]],[500,1485])
+L('ayy','ab3','d','尊奉','rl')
+L('kh','mong','b','1219 起　蒙古西征')
+L('rum','kose','a','苏丹国延续','bt',[],[1680,1810])
+L('mong','kose','b','战胜','rl')
+L('mong','ilk','c','旭烈兀建国','br',[[1392,2050]],[1310,2050])
+L('mong','cha','c','察合台封地','bt',[],[1392,2100])
+L('ab3','fall','b','1258　蒙古攻陷')
+L('fall','ilk','b','并入','rl')
+L('fall','cai','a','1261　宗室重立')
+L('ayy','mam','b','1250　军人夺权','bt',[],[528,1962])
+L('mam','bah','a','军政集团更替')
+L('mam','cai','d','1261　拥立','rl',[[672,2050],[672,2240]],[672,2140])
+L('ilk','jal','c','1335 后　诸将割据')
+L('kose','bey','c','诸侯相继独立')
+L('bey','otto','f','边境诸侯之一')
+L('cha','tim','f','西部权臣崛起')
+L('jal','black','b','1410　夺巴格达')
+L('tim','tim2','c','1405 后　诸子分治')
+L('tim','otto','f','击败','rl',[],null,'1402 年安卡拉之战击败奥斯曼，未取代其王朝')
+L('black','white','b','1467—68　白羊胜')
+L('otto','con','a','奥斯曼扩张')
+L('byz','con','b','1453　攻陷首都','rr',[[1831,355],[1831,2600]],[1762,2530])
+L('nas','gran','b','1492　双王征服','bt',[[240,2050],[101,2050],[101,2495],[240,2495]],[236,2495])
+L('white','saf','b','1501　夺大不里士','bt',[],[1104,2685])
+L('tim2','mug','c','巴布尔转入南亚','bt',[],[1392,2685])
+L('bah','oeg','b','1516—17　奥斯曼征服','bt',[[528,2320],[384,2320],[384,2660],[528,2660]],[521,2660])
+L('cai','cend','a','开罗支系延续至 1517','bt',[[816,2320],[960,2320],[960,2660],[816,2660]],[830,2660])
+L('con','selim','a','帝国向东、向南扩张','bt',[],[1680,2708])
+L('selim','oeg','b','1517　奥斯曼攻取埃及','lt',[[1536,2800],[1536,2718],[528,2718]],[1258,2718])
+L('oeg','cend','f','终止','rl')
+L('great','ocal','f','控制两圣城增强号召力','bb',[[1588,3070],[919,3070]],[1392,3070]);E.at(-1).pts[0][0]=1588;E.at(-1).pts.at(-1)[0]=919
+L('cend','ocal','f','影响增强 · 无禅让实证')
+L('saf','bag','f','与奥斯曼争夺')
+L('selim','great','a','帝国延续','bt',[],[1680,2915])
+L('selim','saf','f','1514　查尔迪兰之战，奥斯曼胜','bb',[[1588,2880],[1198,2880]],[1392,2880]);E.at(-1).pts[0][0]=1588;E.at(-1).pts.at(-1)[0]=1198
+L('great','bag','b','1638　再夺巴格达','lr')
+L('saf','afs','b','1736　纳迪尔取代','rt',[[1246,2800],[1246,3090],[1104,3090]],[1150,3090])
+L('afs','zand','c','分据','rl')
+L('afs','qaj','b','1796　收呼罗珊')
+L('zand','qaj','b','1794　灭赞德','br',[[1392,3370]],[1310,3370])
+L('oeg','egy2','c','1805　总督掌权','bt',[],[528,3120])
+L('great','end','a','苏丹制延续至 1922','bt',[],[1680,3240])
+L('end','tur','f','1923　建立共和国')
+L('ocal','last','a','1922　名位分离','bt',[],[816,3290])
+L('last','abol','a','议会废止')
+L('qaj','pah','b','1925　改朝换代')
+L('pah','rep','b','1979　伊朗革命')
+
+const paper='#fffcf5',pine='#103d3a',gold='#e7c681',ink='#173632',muted='#536862',serif='SimSun,STSong,Songti SC,serif';
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const box=(x,y,w,h,c,r=0,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" '+attr+'/>';
+const tx=(x,y,s,size=16,c=ink,weight=400,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+c+'" text-anchor="'+anchor+'" '+attr+'>'+esc(s)+'</text>';
+const line=(x,y,x2,y2,c,w=1,attr='')=>'<path d="M'+x+' '+y+'L'+x2+' '+y2+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+attr+'/>';
+const star=(x,y,r,c)=>'<g transform="translate('+x+' '+y+')" fill="none" stroke="'+c+'" stroke-width="1.4"><rect x="-'+r+'" y="-'+r+'" width="'+2*r+'" height="'+2*r+'"/><rect transform="rotate(45)" x="-'+r+'" y="-'+r+'" width="'+2*r+'" height="'+2*r+'"/></g>';
+const svgBase='xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif"';
+let defs='<defs><pattern id="weave" width="74" height="74" patternUnits="userSpaceOnUse">'+star(37,37,25.5,gold)+star(0,0,25.5,gold)+star(74,0,25.5,gold)+star(0,74,25.5,gold)+star(74,74,25.5,gold)+'</pattern>';
+for(const [k,[c]] of Object.entries(rel))defs+='<marker id="arr'+k+'" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10L2.4 5Z" fill="'+c+'"/></marker>';
+defs+='</defs>';
+function path(d,t){const [c,dash]=rel[t];return '<path class="route" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(t==='b'?3:2.5)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(dash||'none')+'" marker-end="url(#arr'+t+')"/>'}
+let main=box(0,0,W,H,paper)+box(0,0,W,135,pine)+box(1350,0,490,135,'url(#weave)',0,'opacity=".13"');
+main+=emblem.replace('<svg ','<svg x="37" y="28" width="80" height="80" ')+tx(143,68,'从大食到奥斯曼与伊朗',47,'#fff8e7',700,'start','font-family="'+serif+'" letter-spacing="3"')+tx(146,105,'政 权 演 变 关 系 图     /     地 区  ·  王 朝  ·  教 派  ·  哈 里 发 名 位',18,gold,500,'start')+tx(1778,65,'622 — 1979',37,'#ffedc6',600,'end','font-family="Georgia,serif" letter-spacing="3"')+tx(1778,104,'公元纪年　｜　近现代结局附记',17,'#f4e6c3',400,'end');
+let leg=box(0,135,W,73,'#f7f2e5');
+Object.values(colors).forEach(([c,b,,label],i)=>{let x=35+i*134;leg+=box(x,160,10,23,c,3)+tx(x+17,178,label,16,ink,600,'start')});
+leg+=line(829,151,829,192,'#c2bfaf');
+Object.entries(rel).forEach(([k,[c,,label]],i)=>{let x=863+i*192;leg+=path('M'+x+' 171h49',k)+tx(x+60,177,label,16,c,600,'start')})
+let heads=box(0,208,W,72,'#e2ebe4')+tx(49,251,'公元',17,pine,700);
+columns.forEach((v,i)=>{let x=X(i),dark=i===2;heads+=box(x-144,208,288,72,dark?pine:i%2?'#e1ebe5':'#e9efe8')+tx(x,238,v,21,dark?'#fffbee':pine,700)+tx(x,263,subs[i],15,dark?gold:muted)})
+main+=leg+heads;
+main+=box(672,280,288,3509,'#edf4ed');
+for(let i=0;i<=6;i++) main+=line(96+288*i,280,96+288*i,3789,'#d8dfd8',1,'stroke-dasharray="4 7"');
+let eras=[[280,'622','共同体'],[617,'661','倭马亚'],[815,'750','阿拔斯'],[986,'900 前后','地方兴起'],[1160,'10 世纪','三家并立'],[1330,'11 世纪','突厥崛起'],[1585,'12 世纪','分裂割据'],[1890,'13 世纪','蒙古西征'],[2310,'14 世纪','诸侯并起'],[2500,'15 世纪','帝国重组'],[2723,'16 世纪','东西对峙'],[3050,'18 世纪','伊朗重组'],[3310,'近现代','制度转型']];
+eras.forEach(([y,d,l],i)=>{let end=eras[i+1]?.[0]||3789;main+=box(0,y,95,end-y,i%2?'#e9eee8':'#f2f2e8')+line(0,y,95,y,'#94b2a4',2)+tx(47,y+37,d,18,pine,700)+tx(47,y+62,l,15,muted)})
+function note(col,y,title,lines,w=1,fs=16){
+ let x=X(col)-112,ww=w*288-64;
+ let a='<g class="note">'+line(x,y,x+ww,y,'#c7b78d',1.5)+star(x+9,y+26,5.5,'#997339')+tx(x+26,y+33,title,19,'#7b5523',700,'start');
+ lines.forEach((v,i)=>a+=tx(x,y+65+26*i,v,fs,muted,400,'start'));main+=a+'</g>'
+}
+note(0,305,'读图方向　｜　自上而下，横看同时期',[
+'年代按事件分段，框旁标实际年份。长条连线不代表存续时长。',
+'红箭头指向接管者或易手后的局面，夺取一地不等于灭国。',
+'教派标示统治者或官方传统，辖区居民可能有不同信仰。'],2)
+note(4,302,'教派支线 · 伊拉克',['谁有资格领导穆斯林共同体？','这一分歧逐渐发展为教派之别。'],1,15)
+note(3,631,'661　王朝化',['阿里遇刺后，哈桑让出权力。','穆阿维叶掌权，统治中心','转至大马士革。'])
+note(5,552,'东罗马的两次失地',['7 世纪失去叙利亚与埃及。','11 世纪后，小亚细亚大片','地区转入突厥人手中。','君士坦丁堡仍延续至 1453 年。'],1,15)
+note(3,954,'三家哈里发并立',['929—1031 年，科尔多瓦、','法蒂玛与阿拔斯三家同时','使用哈里发称号。','两家属逊尼传统，另一家','属什叶派伊斯玛仪支派。'])
+note(5,893,'两类分化',['西班牙的倭马亚王族先称','埃米尔，后称哈里发。','呼罗珊的一些总督将辖区','变成家族领地，却仍奉','巴格达哈里发为共主。'])
+note(5,1130,'如何辨认名位',['金色点线指向哈里发。','边上的文字说明是控制、','尊奉，还是重新拥立。'])
+note(0,2130,'西端的最后一国',['科尔多瓦解体后，安达卢斯','多次分裂。北非的两个王朝','先后渡海，再度统一部分地区。','','格拉纳达延续到 1492 年。','穆斯林王朝退出伊比利亚，','北非的政治史则继续发展。'],1,15)
+note(1,2368,'为什么开罗同时有苏丹和哈里发？',['1258 年，蒙古军终结了阿拔斯家族在巴格达的统治。','1260 年，马穆鲁克在艾因贾鲁特击败蒙古军。','1261 年，苏丹拜巴尔斯在开罗拥立阿拔斯宗室。','','苏丹控制军队、财政和行政，哈里发提供部分政治名分。','两种头衔在同一座城里并存了两个半世纪。'],2)
+note(0,2755,'头衔不是固定官阶',['哈里发　共同体领袖的继任者，','早期也直接执掌军政。','','苏丹　拥有统治权的君主，','有时寻求哈里发的承认。','','埃米尔　将领、地方长官，','也可以是独立君主。','','沙阿　波斯语的国王称号。','','伊玛目　在什叶派传统中，','特指具有宗教权威的领袖。'],1,15)
+note(0,3210,'两支什叶派',['法蒂玛王朝信奉伊斯玛仪派。','萨菲王朝立十二伊玛目派为','国教，伊朗逐渐转为什叶派','占多数的社会。','','两家没有王朝继承关系。'],1,15)
+note(0,3500,'阿拉伯各地的去向',['第一次世界大战后，奥斯曼在阿拉伯地区的统治解体。','伊拉克、叙利亚等地先后经历英法委任统治或其他安排。','阿拉伯半岛、埃及和北非各有不同的建国过程。','','此后各国的国王、苏丹与埃米尔，在各自国家内行使权力，','没有一位君主自动成为全体穆斯林的共同领袖。'],2)
+note(3,1814,'同一地区，两个终点',['1157 年，巴格达恢复自主。','1194 年，伊拉克塞尔柱灭亡。','两事相隔近四十年。'],1,15)
+note(4,3442,'伊朗与土耳其的近代转型',['奥斯曼王朝终结后，土耳其','在 1923 年建立共和国。','','伊朗则于 1925 年更换王朝，','到 1979 年才结束君主制。'],1,15)
+note(5,3656,'两种制度先后废止',['1922 年废苏丹制。','1924 年废哈里发制。'])
+
+function edge(e){
+ let d=e.pts.map(([x,y],j)=>(j?'L':'M')+x+' '+y).join(''),[x,y]=e.mid,[c]=rel[e.t];
+ let w=Array.from(e.txt).reduce((a,b)=>a+(b.charCodeAt(0)<128?8.6:15),12);
+ return '<g class="edge" data-a="'+e.a+'" data-b="'+e.b+'"><path d="'+d+'" fill="none" stroke="'+paper+'" stroke-width="6" stroke-linejoin="round"/>'+path(d,e.t)+box(x-w/2,y-12,w,24,paper,5)+tx(x,y+5,e.txt,15,c,600)+'</g>'
+}
+function node(n){
+ let [c,b,stroke]=colors[n.k],x=n.x,y=n.y;
+ let nameSize=Math.min(22,Math.floor(220/n.name.length)),fs=Math.min(16,Math.floor(212/n.sect.length));
+ return '<g class="node" data-id="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.name+' '+n.date+' '+n.sect)+'">'+box(x-dx,y-dy,dx*2,dy*2,b,11,'class="outline" stroke="'+stroke+'" stroke-width="1.4"')+box(x-dx+1,y-34,5,68,c,2)+tx(x,y-24,n.date,15,c,500)+tx(x,y+7,n.name,nameSize,ink,700)+tx(x,y+34,n.sect,fs,c,500)+'</g>'
+}
+main+=E.map(edge).join('')+Object.values(N).map(node).join('');
+main+=box(0,3789,W,91,pine)+star(55,3834,16,gold)+tx(102,3826,'读图范围　｜　选取主要政权与关键变局。各列按事件所属地区归类，跨区帝国只列关键节点。年份有时指一地的统治期，详见框内限定。',17,'#fff9e6',500,'start')+tx(102,3857,'史料依据　｜　《伊朗百科全书》、大都会艺术博物馆《海尔布伦艺术史年表》、爱丁堡大学出版社《开罗的阿拔斯哈里发》、剑桥《埃及史》等。',16,'#d2e1d8',400,'start')
+const art='<svg '+svgBase+' id="art" aria-label="从大食到奥斯曼与伊朗，政权演变关系图" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+defs+main+'</svg>';
+$('page').innerHTML=art;
+$('head').innerHTML='<svg '+svgBase+' viewBox="0 208 '+W+' 72" width="100%">'+heads+'</svg>';
+
+const view=$('view'),page=$('page'),info=$('info'),detail=$('detail');
+let z=1,fit=true,current='',timer;
+function updateHead(){$('head').hidden=view.scrollTop<208*z;let opt=Array.from($('jump').options).filter(v=>+v.value<=view.scrollTop/z+72);$('jump').value=opt.at(-1).value}
+function zoom(next,anchor=true){
+ const prev=z,xx=(view.scrollLeft+view.clientWidth/2)/prev,yy=(view.scrollTop+view.clientHeight/2)/prev;
+ z=Math.max(.13,Math.min(next,2.6));page.style.width=$('head').style.width=W*z+'px';
+ $('mag').textContent=Math.round(z*100)+'%';
+ if(anchor){view.scrollLeft=Math.max(0,xx*z-view.clientWidth/2);view.scrollTop=Math.max(0,yy*z-view.clientHeight/2)}
+ updateHead()
+}
+function size(){document.documentElement.style.setProperty('--bar',$('bar').offsetHeight+'px');
+if(fit)zoom(Math.max(innerWidth<780?.79:0,(view.clientWidth-26)/W),false);
+updateHead()}
+function locate(id){
+ let n=N[id];if(!n)return;
+ let phone=innerWidth<=890;
+ 
+ let visible=view.clientWidth-(phone?0:385);
+ let xx=n.x*z;
+ view.scrollLeft=xx-visible/2;
+ view.scrollTop=n.y*z-view.clientHeight*(phone?.31:.46);
+ detail.style.left='';detail.style.right='';
+ if(!phone&&xx-view.scrollLeft+dx*z>visible){detail.style.left='18px';detail.style.right='auto'}
+ updateHead()
+}
+function clear(){current='';$('find').value='';detail.hidden=true;document.querySelectorAll('#art .quiet,#art .active,#art .live').forEach(e=>e.classList.remove('quiet','active','live'))}
+function show(id){
+ clear();let n=N[id];if(!n)return;current=id;
+ let links=E.filter(e=>[e.a,e.b].includes(id)),near=new Set([id,...links.flatMap(e=>[e.a,e.b])]);
+ document.querySelectorAll('#art .node').forEach(e=>e.classList.add(e.dataset.id===id?'active':near.has(e.dataset.id)?'neighbor':'quiet'))
+ document.querySelectorAll('#art .edge').forEach(e=>e.classList.add([e.dataset.a,e.dataset.b].includes(id)?'live':'quiet'))
+ info.innerHTML='<small>'+(['ali','kar'].includes(id)?'教派支线 · 伊拉克':n.id==='mug'?'南亚支线':columns[n.col])+'　·　'+n.date+'</small><h2>'+n.name+'</h2><strong style="color:'+colors[n.k][0]+'">'+n.sect+'</strong><p>'+n.desc+'</p><h3>直接关联</h3>'+links.map(e=>{
+ let prev=id===e.b,target=N[prev?e.a:e.b],arrow=prev?'←':'→';
+ return '<button class="conn" data-to="'+target.id+'"><b style="color:'+rel[e.t][0]+'">'+arrow+' '+rel[e.t][2]+'</b><span>'+target.name+'<br><small>'+(e.more||e.txt)+'</small></span></button>'
+ }).join('')+'<small>← 箭头来自该项　　→ 箭头指向该项</small>';
+ $('find').value=id;detail.hidden=false;detail.scrollTop=0;if(z<.72){fit=false;zoom(.8,false)}locate(id)
+}
+for(let n of Object.values(N).sort((a,b)=>a.y-b.y||a.col-b.col))$('find').add(new Option(n.name,n.id));
+$('find').onchange=e=>show(e.target.value);
+$('jump').onchange=e=>{clear();view.scrollTop=Math.max(0,(+e.target.value-68)*z);if(z*W>view.clientWidth)view.scrollLeft=X(2)*z-view.clientWidth/2;updateHead()};
+$('art').addEventListener('click',e=>{let id=e.target.closest('[data-id]')?.dataset.id;if(!id||id===current)clear();else show(id)});
+$('art').addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.id){e.preventDefault();show(e.target.dataset.id)}});
+info.onclick=e=>{let k=e.target.closest('[data-to]')?.dataset.to;if(k)show(k)}
+$('close').onclick=clear;document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+$('up').onclick=()=>{fit=false;zoom(z*1.2);if(current)locate(current)};
+$('down').onclick=()=>{fit=false;zoom(z/1.2);if(current)locate(current)};
+$('fit').onclick=()=>{clear();fit=true;let t=view.scrollTop/z;zoom((view.clientWidth-26)/W,false);view.scrollTop=t*z;view.scrollLeft=0};
+view.onscroll=updateHead;
+window.addEventListener('resize',size);size();size();if(innerWidth<780)view.scrollLeft=X(2)*z-view.clientWidth/2;
+const sources=[
+['大都会艺术博物馆 · 后倭马亚王朝','https://www.metmuseum.org/ja/essays/the-art-of-the-umayyad-period-in-spain-711-1031'],
+['Smarthistory · 三家哈里发并立','https://smarthistory.org/reframing-art-history/islamic-art-c-900-1400/'],
+['伊朗百科全书 · 阿拔斯哈里发','https://www.iranicaonline.org/articles/abbasid-caliphate/'],
+['伊朗百科全书 · 蒙古西征前的巴格达','https://www.iranicaonline.org/articles/baghdad/baghdad-iranian-connection-i-pr-mongol/'],
+['伊朗百科全书 · 法蒂玛王朝','https://www.iranicaonline.org/articles/fatimids/'],
+['大都会艺术博物馆 · 埃及年表','https://www.metmuseum.org/ko/toah/ht/07/afe.html'],
+['大都会艺术博物馆 · 萨拉丁与阿尤布','https://www.metmuseum.org/essays/the-art-of-the-ayyubid-period-ca-1171-1260'],
+['大都会艺术博物馆 · 马穆鲁克','https://www.metmuseum.org/pt/essays/the-art-of-the-mamluk-period-1250-1517'],
+['大都会艺术博物馆 · 罗姆塞尔柱','https://www.metmuseum.org/es/essays/the-art-of-the-seljuq-period-in-anatolia-1081-1307'],
+['伊朗百科全书 · 伊斯兰时代伊朗史','https://www.iranicaonline.org/articles/iran-ii2-islamic-period-page-1/'],
+['伊朗百科全书 · 呼罗珊的政权变迁','https://www.iranicaonline.org/articles/herat-iii-history-medieval-period/'],
+['伊朗百科全书 · 花剌子模','https://www.iranicaonline.org/articles/khwarazmshah/iii-the-line-of-anustigin/'],
+['伊朗百科全书 · 白羊王朝','https://www.iranicaonline.org/articles/aq-qoyunlu/'],
+['伊朗百科全书 · 萨菲王朝','https://www.iranicaonline.org/articles/safavids/'],
+['伊朗百科全书 · 伊拉克的争夺','https://www.iranicaonline.org/articles/iraq-iv-safavid-period/'],
+['伊朗百科全书 · 赞德与阿夫沙尔','https://www.iranicaonline.org/articles/zand-dynasty/'],
+['大都会艺术博物馆 · 奥斯曼的兴起','https://www.metmuseum.org/de/essays/the-art-of-the-ottomans-before-1600'],
+['爱丁堡大学出版社 · 开罗的阿拔斯哈里发','https://academic.oup.com/edinburgh-scholarship-online/book/42585'],
+['剑桥埃及史 · 1517 年的禅让传说','https://assets.cambridge.org/97805210/68840/excerpt/9780521068840_excerpt.pdf'],
+['剑桥大学出版社 · 奥斯曼哈里发制的遗产','https://www.cambridge.org/core/journals/social-science-history/article/caliphates-and-juntas-ottoman-legacies-in-todays-controversies-over-religion-and-state-in-the-arab-world/9925217FA0CAE58A31B0604B91E690CD']
+];
+$('refs').onclick=()=>{clear();detail.style.left=detail.style.right='';detail.hidden=false;detail.scrollTop=0;info.innerHTML='<h2>史料与读图说明</h2><p>年份按公元标注。图中选取各区域的主要变化，同一政权可能出现多次。短暂复辟、各支系终年与不同建立年份，依图中限定的地区和事件取舍。颜色概括统治传统，无法一概而论的单列。</p><small>以下为联网查阅的参考资料</small>'+sources.map(([label,link])=>'<a href="'+link+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')};
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200)}
+function download(blob,type){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='从大食到奥斯曼与伊朗·政权演变关系图.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+const vector=new Blob([art],{type:'image/svg+xml;charset=utf-8'});
+$('vec').onclick=()=>download(vector,'svg');
+$('save').onclick=async()=>{let url=URL.createObjectURL(vector);$('save').disabled=true;
+try{toast('正在生成 3680 × 7760 高清全图…');let img=new Image();img.src=url;await img.decode();let canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;canvas.getContext('2d').drawImage(img,0,0,W*2,H*2);
+let blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error();download(blob,'png');toast('已生成完整长图')}catch{toast('导出失败，请尝试存为 SVG')}finally{URL.revokeObjectURL(url);$('save').disabled=false}};
+if(!matchMedia('(forced-colors: active)').matches){let test=document.createElement('span');test.style.cssText='position:absolute;left:-9999px;color-scheme:only light;background:Canvas;color:CanvasText';document.body.append(test);let style=getComputedStyle(test),tone=v=>v.match(/\d+/g)?.slice(0,3).reduce((a,b)=>a+Number(b),0)/3;
+if(tone(style.backgroundColor)<90&&tone(style.color)>165){document.documentElement.style.filter='invert(1) hue-rotate(180deg)'}test.remove()}
+})();
+</script>
+</body>
+</html>

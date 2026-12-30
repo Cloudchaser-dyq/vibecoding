@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; font-src 'self' data:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf6"><title>山河纪 · 中国城市历史图谱</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="city.css"><script src="../assets/theme.js"></script>
+<script defer src="chronicle.js"></script><script defer src="city.js"></script>
+</head>
+<body>
+<header><button class="brand" id="home" aria-label="山河纪，回到初始视图"><img width="38" height="38" src="mark.svg" alt="">山河纪<span>中国城市历史图谱</span></button>
+<nav aria-label="浏览方式"><button data-page="history" aria-pressed="true">城市纪事</button><button data-page="compare">城市对照</button><button data-page="desk">历代区划</button><button data-page="reference">中国全图</button></nav>
+<button id="about" aria-label="读图指南与资料来源"><span>资料与说明</span> <b>?</b></button></header>
+<main>
+<aside>
+ <div class="tools">
+  <div class="search"><button id="searchBtn" aria-label="搜索今名、古名或拼音"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+  <input type="search" id="q" autocomplete="off" placeholder="搜今名、古名或拼音" aria-label="搜今名、古名或拼音"></div>
+  <div class="scope"><select id="province" aria-label="按省区市筛选"><option value="">全部省区市</option></select><button id="only" aria-pressed="false">☆ 收藏</button></div>
+  <div id="count" aria-live="polite"></div>
+ </div>
+ <div id="places"></div>
+</aside>
+<section class="reading">
+<div class="rail">
+ <div class="year"><button id="previous" title="往前一年" aria-label="往前一年">‹</button><button id="year" title="输入年份"></button><button id="next" title="往后一年" aria-label="往后一年">›</button></div>
+ <div class="axis"><div id="eras"></div><input type="range" id="slider" aria-label="选择参照年份" step="1" min="0" max="12025" value="10741"></div>
+</div>
+<section id="content" tabindex="-1"></section>
+</section>
+</main>
+<dialog id="help" aria-labelledby="guideTitle"><form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+<h2 id="guideTitle">山河纪</h2><p>试试搜索「长安」，或点时间尺上的朝代。城市纪事收录古今地名和部分建置沿革。选两座城市对读，可以看到同一年两地各自的前后变化。点参照年份可以直接输入公元或公元前年份。</p>
+<p>城市索引沿用今天的名称，古代治所按后来的地名归入相应条目。地名相同、位置相近不一定意味着建制一直延续。历代区划选取九个参照年份，列举各时期的地方制度，未绘制推定疆域。</p>
+<p>治所摘编自<a href="https://tgaz.fudan.edu.cn/tgaz/" target="_blank" rel="noopener noreferrer">复旦大学与哈佛大学 CHGIS 时空地名辞典</a>（<a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>），选留名称、时期、资料链接，未收录所有年份。史事与制度资料见各条目引文。年代与对应关系供阅读参考。</p>
+<p>中国地图由自然资源部监制，保留外交部发布的横版原图及南海诸岛附图。<span>审图号 GS(2021)5448号</span><a href="https://www.mfa.gov.cn/web/ziliao_674904/zgdt/202607/t20260722_11989560.shtml" target="_blank" rel="noopener noreferrer">外交部 · 中国地图 ↗</a>。</p><p>收藏保存在本机浏览器。</p></dialog>
+<dialog id="setDate"><form id="jump"><button type="button" class="close" id="cancel" aria-label="关闭">×</button><h2>跳到哪一年？</h2><p>公元前 221 年请输入 -221</p><input id="yearNo" type="number" required min="-10000" max="2026" aria-label="参照年份"><button class="ok" type="submit">确定</button></form></dialog>
+<template id="official"><div class="official">
+<div class="caption"><div><small>山河纪　/　今地索引</small><h1>中国地图</h1></div><span>自然资源部监制</span></div>
+<a class="paper" href="../assets/china-gs-2021-5448.jpg" target="_blank" rel="noopener noreferrer" title="查看完整原图"><img src="../assets/china-gs-2021-5448.jpg" alt="中国地图全图，含南海诸岛附图。自然资源部监制，审图号 GS(2021)5448号。" width="10336" height="7257"></a>
+<div class="credit"><span>审图号 GS(2021)5448号</span><a href="https://www.mfa.gov.cn/web/ziliao_674904/zgdt/202607/t20260722_11989560.shtml" target="_blank" rel="noopener noreferrer">外交部 · 中国地图 ↗</a><span>点图查看完整原图</span></div>
+</div></template>
+</body></html>
