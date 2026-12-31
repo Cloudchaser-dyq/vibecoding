@@ -69,8 +69,11 @@ h1 span{font:italic 400 clamp(19px,7.7cqw,34px)/1.2 Georgia,"Times New Roman",se
 .views [aria-pressed=true]{color:var(--red);background:#f3e6da}
 .works{--gap:clamp(18px,2vw,34px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(40px,3.4vw,64px) var(--gap)}
 .work{grid-column:span 2;min-width:0;scroll-margin-block-start:30px}
-.works.pair .work:nth-last-child(-n+2 of .work:not([hidden])){grid-column:span 3}
-.works.pair .work:nth-last-child(-n+2 of .work:not([hidden])) .cover{aspect-ratio:2.75}
+@media(min-width:901px){
+ .works:not(.rows) .work.wide{grid-column:span 3}
+ .works:not(.rows) .work.wide .cover{aspect-ratio:2.6}
+ .works:not(.rows) .work.wide #tear{width:26%}
+}
 .works.single .work{grid-column:span 4}
 .work>a{position:relative;display:block;height:100%;border-radius:12px}
 .cover{position:relative;aspect-ratio:1.81;overflow:hidden;isolation:isolate;border-radius:12px;background:#ebddcd}
@@ -93,7 +96,6 @@ h3{font:600 clamp(23px,1.85vw,30px)/1.45 var(--song);letter-spacing:.025em;margi
 #tear small{font:700 10cqw/2.6 var(--mono);letter-spacing:.09em;background:#bd4630;color:#fff1d7;border-radius:12% 12% 0 0/50% 50% 0 0}
 #tear strong{font:700 61cqw/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.06em;padding-right:3cqw}
 #tear em{font:600 9cqw/1.4 var(--song);letter-spacing:.16em}
-.works.pair #tear{width:25%}
 .works.rows{display:block}
 .rows .work{border-top:1px solid var(--rule)}
 .rows .work>a{display:flex;align-items:center;padding:18px 6px 18px 0;gap:clamp(12px,2vw,30px)}
@@ -127,8 +129,8 @@ html:has(dialog[open]){overflow:hidden}
  .hero .ride{min-height:36px;font-size:13px;gap:8px;padding:0 16px}.ride .ic{width:16px}
  .bar{gap:20px;min-height:88px}.views{padding-left:14px}
  .works{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
- .works .work,.works.pair .work:nth-last-child(-n+2 of .work:not([hidden])){grid-column:span 1}
- .works .work .cover,.works.pair .work:nth-last-child(-n+2 of .work:not([hidden])) .cover{aspect-ratio:1.8}
+ .works .work{grid-column:span 1}
+ .works .work .cover{aspect-ratio:1.8}
  .works .work #tear{width:34%}
  .works.single .work{grid-column:span 2;max-width:560px}
  .info{padding-top:14px}.enter{margin-top:42px}.rows .info{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.rows .info p{padding-right:0}
