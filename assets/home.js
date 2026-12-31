@@ -9,8 +9,7 @@
   const visible=cards.filter(card=>group==='全部'||card.dataset.section===group);
   for(const card of cards)card.hidden=!visible.includes(card);
   for(const b of filters)b.setAttribute('aria-pressed',b.dataset.group===group);
-  works.classList.toggle('all',group==='全部');
-  works.classList.toggle('five',visible.length===5);
+  works.classList.toggle('pair',visible.length%3===2);
   works.classList.toggle('single',visible.length===1);
   works.classList.toggle('rows',list);
   $('#list').setAttribute('aria-pressed',list);$('#tiles').setAttribute('aria-pressed',!list);

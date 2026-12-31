@@ -3,7 +3,7 @@
  const back=document.getElementById('back');
  const selected=new URLSearchParams(location.search);
  const url=new URL(back.href);
- if(['城市','历史','艺术','棋艺','科技'].includes(selected.get('group')))url.searchParams.set('group',selected.get('group'));
+ if(['城市','历史','神话','艺术','棋艺','科技'].includes(selected.get('group')))url.searchParams.set('group',selected.get('group'));
  if(selected.get('view')==='list')url.searchParams.set('view','list');
  back.href=url;
  const full=document.getElementById('full');

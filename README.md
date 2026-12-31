@@ -6,7 +6,7 @@
 
 唐代的长安和洛阳各自发生过什么？从地铁口走出去，哪条胡同还留着旧名？梵高画里的星空，往前走一步会是什么样？
 
-这里收着 11 个可以动手玩的网页。挑一站下车，也可以从首页点一次「随机下一站」。
+这里收着 12 个可以动手玩的网页。挑一站下车，也可以从首页点一次「随机下一站」。
 
 ## 城市
 
@@ -21,6 +21,10 @@
 - [1453](https://cloudchaser-dyq.github.io/vibecoding/1453/)　回看君士坦丁堡围城的 18 个节点。城内外的两本日记是历史背景下的虚构故事。
 - [从大食到奥斯曼与伊朗](https://cloudchaser-dyq.github.io/vibecoding/dynasties/)　沿着政权关系图看继承、分立和更替。
 - [历史上的今天](https://cloudchaser-dyq.github.io/vibecoding/today/)　按月日查看历史事件与节日，搜索、收藏感兴趣的条目。
+
+## 神话
+
+- [万神纪](https://cloudchaser-dyq.github.io/vibecoding/mythology/)　读十卷世界神话里的 553 篇故事，查 752 位人物之间的关系，沿着同一个主题跨卷对读。
 
 ## 艺术、棋艺与科技
 
